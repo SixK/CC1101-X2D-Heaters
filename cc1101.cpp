@@ -478,6 +478,8 @@ boolean CC1101::sendData(CCPACKET packet)
 
   // Set data length at the first position of the TX FIFO
   // writeReg(CC1101_TXFIFO,  packet.length);
+  // Set the packet length register before writing the TX FIFO
+  writeReg(CC1101_PKTLEN, packet.length);
   // Write data into the TX FIFO
   writeBurstReg(CC1101_TXFIFO, packet.data, packet.length);
 
